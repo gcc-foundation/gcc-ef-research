@@ -1,0 +1,25 @@
+name: eirp
+
+services:
+  app:
+    build:
+      context: .
+      args:
+        RELEASE_TAG: ${EIRP_RELEASE:-dev}
+        RELEASE_COMMIT: ${EIRP_REVISION:-unknown}
+    image: eirp-app:production
+    pull_policy: build
+    ports:
+      - "${EIRP_BIND:-127.0.0.1}:${EIRP_PORT:-8084}:8080"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/healthz | grep '\"status\":\"ok\"'"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "25"

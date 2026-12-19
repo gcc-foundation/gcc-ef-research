@@ -27,7 +27,9 @@ PORT=9000 npm run dev
 
 ## Deployment
 
-Serve the `dist/` directory as a static website. On Vercel, use Framework Preset `Other`, repository root as Root Directory, an empty Build Command, and Output Directory `dist`.
+Production is served from GCC's primary server as a tagged container release: a tag on `main` is built and deployed as the `eirp-app:<tag>` image, which serves `dist/` with nginx (`Dockerfile`, `compose.production.yaml`, `config/nginx/default.conf`). `dist/` is committed as-is and there is no build step; `server.mjs` is only a local preview tool and is not included in the image.
+
+Vercel remains configured for previews and as a transition/rollback target during the migration: Framework Preset `Other`, repository root as Root Directory, an empty Build Command, and Output Directory `dist`.
 
 ## Features
 

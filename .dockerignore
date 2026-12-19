@@ -1,0 +1,12 @@
+.git
+.github
+.env
+.env.*
+*.pem
+*.key
+*.log
+.DS_Store
+node_modules
+*.local.md
+preview-*.jpg
+# dist/ is the site itself and must never be ignored; config/nginx/default.conf must stay in the build context.
